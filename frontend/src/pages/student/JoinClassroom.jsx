@@ -57,45 +57,43 @@ export default function JoinClassroom() {
   }
 
   return (
-    <PageContainer size="small" className="py-16">
-      <div className="card-panel space-y-6">
+    <PageContainer size="small" className="py-14">
+      <div className="card-panel shadow-md border-neutral-border/90 space-y-6">
         <div className="space-y-1">
-          <Link to="/student" className="text-xs text-primary-600 font-semibold hover:underline">
+          <Link to="/student" className="text-xs text-primary-600 font-semibold hover:underline inline-flex items-center gap-1">
             &larr; Back to Dashboard
           </Link>
           <h2 className="text-h2 pt-2">Join Classroom</h2>
-          <p className="text-body text-xs">Enter code provided by your instructor</p>
+          <p className="text-body text-xs">Enter the 6-character code provided by your instructor</p>
         </div>
 
         <form onSubmit={handleJoin} className="space-y-4">
           <Input
             label="Classroom Access Code"
             id="class-code"
-            placeholder="e.g. CAL-101"
+            placeholder="e.g. A7K9P2"
             value={code}
             onChange={(e) => setCode(e.target.value)}
             error={error}
             maxLength={10}
-            className="uppercase"
+            className="uppercase font-mono tracking-widest"
             autoFocus
           />
 
-          <Button type="submit" variant="primary" className="w-full pt-2" disabled={loading}>
-            {loading ? 'Verifying Code...' : 'Verify Code'}
-          </Button>
+          <div className="pt-1">
+            <Button type="submit" variant="primary" className="w-full" loading={loading}>
+              {loading ? 'Verifying Code...' : 'Verify Code'}
+            </Button>
+          </div>
         </form>
 
-        <div className="border-t border-neutral-border pt-4 text-xs text-text-muted space-y-2 leading-relaxed">
+        <div className="border-t border-neutral-border pt-4 text-xs text-text-muted space-y-2.5 leading-relaxed">
           <h4 className="font-semibold text-brand-navy">What happens next?</h4>
-          <p>
-            1. The code will verify class accessibility on our secure networks.
-          </p>
-          <p>
-            2. You will go to the pre-class device diagnostic step to authorize sandboxed camera access.
-          </p>
-          <p>
-            3. Derivations will calculate metrics local to your machine before stream syncing.
-          </p>
+          <ol className="space-y-1.5 list-decimal list-inside">
+            <li>Your code verifies the active session on the classroom network.</li>
+            <li>You&apos;ll complete a quick pre-class camera &amp; landmark check.</li>
+            <li>All facial metrics are computed locally in your browser before joining.</li>
+          </ol>
         </div>
       </div>
     </PageContainer>

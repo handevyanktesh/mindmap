@@ -28,28 +28,35 @@ export default function DashboardLayout() {
   return (
     <div className="min-h-screen bg-app-bg text-text-navy flex flex-col font-sans">
       {/* Dashboard Top Bar */}
-      <header className="bg-panel-bg border-b border-neutral-border py-3 px-4 sm:px-6 sticky top-0 z-40 shadow-xs">
+      <header className="bg-panel-bg/90 backdrop-blur-md border-b border-neutral-border/80 py-3 px-4 sm:px-6 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-4 sm:gap-6">
-            <Link to="/" className="flex items-center gap-2 group">
-              <div className="w-8 h-8 rounded-lg bg-primary-600 flex items-center justify-center text-white font-bold text-sm shadow-xs group-hover:bg-primary-700 transition-colors">
-                M
+            <Link to="/" className="flex items-center gap-2.5 group">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-600 to-accent-600 flex items-center justify-center text-white shadow-sm group-hover:shadow-md group-hover:scale-[1.02] transition-all">
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3" />
+                  <circle cx="5" cy="6" r="2" />
+                  <circle cx="19" cy="6" r="2" />
+                  <circle cx="5" cy="18" r="2" />
+                  <circle cx="19" cy="18" r="2" />
+                  <path d="M9.8 10.2L6.6 7.4M14.2 10.2l3.2-2.8M9.8 13.8l-3.2 2.8M14.2 13.8l3.2 2.8" />
+                </svg>
               </div>
               <div className="hidden sm:block">
                 <span className="text-brand-navy font-bold text-base tracking-tight leading-none block">
                   MindMap
                 </span>
-                <span className="text-[10px] text-text-muted font-medium tracking-tight block">
+                <span className="text-[10px] text-text-muted font-medium tracking-tight block mt-0.5">
                   Attention &amp; Confusion Detector
                 </span>
               </div>
             </Link>
 
             {/* Context Switcher for Student / Teacher */}
-            <nav aria-label="Portal selector" className="flex items-center bg-neutral-light border border-neutral-border rounded-md p-0.5 text-xs font-semibold">
+            <nav aria-label="Portal selector" className="flex items-center bg-neutral-light/90 border border-neutral-border rounded-lg p-0.5 text-xs font-semibold">
               <Link
                 to="/student"
-                className={`px-3 py-1 rounded transition-all ${
+                className={`px-3 py-1 rounded-md transition-all ${
                   !isTeacherRoute
                     ? 'bg-panel-bg text-primary-600 shadow-xs font-bold'
                     : 'text-text-muted hover:text-text-navy'
@@ -59,7 +66,7 @@ export default function DashboardLayout() {
               </Link>
               <Link
                 to="/teacher"
-                className={`px-3 py-1 rounded transition-all ${
+                className={`px-3 py-1 rounded-md transition-all ${
                   isTeacherRoute
                     ? 'bg-panel-bg text-accent-600 shadow-xs font-bold'
                     : 'text-text-muted hover:text-text-navy'

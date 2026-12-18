@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect, useRef, useMemo } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import PageContainer from '../../components/PageContainer'
 import Button from '../../components/Button'
@@ -281,6 +281,19 @@ export default function TeacherClassroom() {
     sendVoiceStatus
   })
 
+  const activeViewerIds = useMemo(() => {
+    const ids = new Set()
+    participants.forEach((p) => {
+      if (p.student_id && p.status === 'joined') {
+        ids.add(p.student_id)
+      }
+    })
+    Object.keys(liveTelemetry).forEach((id) => {
+      if (id) ids.add(id)
+    })
+    return Array.from(ids)
+  }, [participants, liveTelemetry])
+
   const screen = useScreenShare({
     sessionId: activeSession?.id,
     currentUser: user,
@@ -289,7 +302,8 @@ export default function TeacherClassroom() {
     sendSignal,
     sendScreenshareStarted,
     sendScreenshareStopped,
-    isTeacher: true
+    isTeacher: true,
+    viewerIds: activeViewerIds
   })
 
   // Ingest incoming student_behaviour_telemetry

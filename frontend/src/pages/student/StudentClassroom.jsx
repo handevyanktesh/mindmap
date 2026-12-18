@@ -43,12 +43,20 @@ export default function StudentClassroom() {
     sendScreenshareStopped,
     sendVoiceJoin,
     sendVoiceLeave,
-    sendVoiceStatus
+    sendVoiceStatus,
+    requestPeers
   } = useSessionWebSocket(
     id,
     token,
     isJoined && !sessionEnded
   )
+
+  // Request peer list on connection so student immediately discovers active teacher screen sharing
+  useEffect(() => {
+    if (isWsConnected && requestPeers) {
+      requestPeers()
+    }
+  }, [isWsConnected, requestPeers])
 
   const voice = useClassroomVoice({
     sessionId: id,

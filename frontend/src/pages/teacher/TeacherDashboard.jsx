@@ -113,14 +113,14 @@ export default function TeacherDashboard() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="card-panel p-4 bg-panel-bg space-y-2 border border-neutral-border rounded-xl">
-            <span className="text-[10px] font-mono uppercase text-text-muted">Overall Attention Cohort Avg</span>
+          <div className="card-panel p-5 bg-panel-bg space-y-2 border border-neutral-border/90 rounded-xl shadow-xs hover:shadow-sm hover:border-slate-300 transition-all">
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-text-muted">Overall Attention Cohort Avg</span>
             <div className="flex items-baseline justify-between">
-              <span className="text-2xl font-extrabold text-emerald-600">
+              <span className="text-2xl sm:text-3xl font-extrabold tabular-nums text-emerald-600">
                 {avgAttention !== null ? `${avgAttention}%` : '--'}
               </span>
               {avgAttention !== null && (
-                <span className="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                   {mapScoreToFourLevel('attention', avgAttention).toUpperCase()}
                 </span>
               )}
@@ -128,14 +128,14 @@ export default function TeacherDashboard() {
             <p className="text-[11px] text-text-muted">Mean normal attention signal across recorded sessions</p>
           </div>
 
-          <div className="card-panel p-4 bg-panel-bg space-y-2 border border-neutral-border rounded-xl">
-            <span className="text-[10px] font-mono uppercase text-text-muted">Elevated Confusion Baseline</span>
+          <div className="card-panel p-5 bg-panel-bg space-y-2 border border-neutral-border/90 rounded-xl shadow-xs hover:shadow-sm hover:border-slate-300 transition-all">
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-text-muted">Elevated Confusion Baseline</span>
             <div className="flex items-baseline justify-between">
-              <span className={`text-2xl font-extrabold ${avgConfusion !== null && avgConfusion > 25 ? 'text-amber-600' : 'text-indigo-600'}`}>
+              <span className={`text-2xl sm:text-3xl font-extrabold tabular-nums ${avgConfusion !== null && avgConfusion > 25 ? 'text-amber-600' : 'text-indigo-600'}`}>
                 {avgConfusion !== null ? `${avgConfusion}%` : '--'}
               </span>
               {avgConfusion !== null && (
-                <span className="text-[11px] font-medium text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full border border-slate-200">
+                <span className="text-[11px] font-semibold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full border border-slate-200">
                   {mapScoreToFourLevel('confusion', avgConfusion).toUpperCase()}
                 </span>
               )}
@@ -143,17 +143,17 @@ export default function TeacherDashboard() {
             <p className="text-[11px] text-text-muted">Mean elevated confusion markers across lectures</p>
           </div>
 
-          <div className="card-panel p-4 bg-panel-bg space-y-2 border border-neutral-border rounded-xl">
-            <span className="text-[10px] font-mono uppercase text-text-muted">Completed Sessions</span>
-            <div className="text-2xl font-extrabold text-brand-navy">
+          <div className="card-panel p-5 bg-panel-bg space-y-2 border border-neutral-border/90 rounded-xl shadow-xs hover:shadow-sm hover:border-slate-300 transition-all">
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-text-muted">Completed Sessions</span>
+            <div className="text-2xl sm:text-3xl font-extrabold tabular-nums text-brand-navy">
               {sessionHistory.length}
             </div>
             <p className="text-[11px] text-text-muted">Total lectures concluded with historical logs</p>
           </div>
 
-          <div className="card-panel p-4 bg-panel-bg space-y-2 border border-neutral-border rounded-xl">
-            <span className="text-[10px] font-mono uppercase text-text-muted">Total Student Attendances</span>
-            <div className="text-2xl font-extrabold text-primary-600">
+          <div className="card-panel p-5 bg-panel-bg space-y-2 border border-neutral-border/90 rounded-xl shadow-xs hover:shadow-sm hover:border-slate-300 transition-all">
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-text-muted">Total Student Attendances</span>
+            <div className="text-2xl sm:text-3xl font-extrabold tabular-nums text-primary-600">
               {totalParticipations}
             </div>
             <p className="text-[11px] text-text-muted">Cumulative student participations recorded</p>

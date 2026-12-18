@@ -131,7 +131,23 @@ export default function ScreenShareViewer({
         />
       ) : (
         <div className="flex-1 flex flex-col items-center justify-center p-6 text-center text-slate-400 space-y-3">
-          {isTeacherSharing ? (
+          {sharingError ? (
+            <div className="space-y-3.5 max-w-sm">
+              <div className="w-12 h-12 rounded-2xl bg-rose-950/80 border border-rose-800/80 flex items-center justify-center mx-auto text-rose-400 shadow-inner">
+                <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+              </div>
+              <div className="space-y-1">
+                <p className="text-xs font-semibold text-rose-200">{sharingError}</p>
+                <p className="text-[11px] text-slate-400 leading-relaxed">
+                  Waiting for instructor's screen broadcast to connect or renegotiate...
+                </p>
+              </div>
+            </div>
+          ) : isTeacherSharing ? (
             <div className="space-y-3">
               <div className="w-8 h-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
               <p className="text-xs font-semibold text-slate-200">
@@ -163,12 +179,6 @@ export default function ScreenShareViewer({
                 </Button>
               )}
             </div>
-          )}
-
-          {sharingError && (
-            <p className="text-xs text-rose-300 font-medium bg-rose-950/60 border border-rose-800 px-3 py-1.5 rounded-md max-w-xs">
-              {sharingError}
-            </p>
           )}
         </div>
       )}

@@ -50,18 +50,18 @@ export default function CreateClassroom() {
 
   return (
     <PageContainer size="small" className="py-12">
-      <div className="card-panel space-y-6">
+      <div className="card-panel shadow-md border-neutral-border/90 space-y-6">
         <div className="space-y-1">
-          <Link to="/teacher" className="text-xs text-primary-600 font-semibold hover:underline">
+          <Link to="/teacher" className="text-xs text-primary-600 font-semibold hover:underline inline-flex items-center gap-1">
             &larr; Back to Dashboard
           </Link>
           <h2 className="text-h2 pt-2">Create Classroom</h2>
-          <p className="text-body text-xs">Set up a new live session for students to join</p>
+          <p className="text-body text-xs">Set up a new live classroom space for students to join</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
-            <div className="p-3 bg-danger-50 border border-danger-200 text-danger-600 text-xs rounded font-medium">
+            <div className="p-3 bg-danger-50 border border-danger-200 text-danger-700 text-xs rounded-lg font-medium">
               {error}
             </div>
           )}
